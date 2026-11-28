@@ -31,7 +31,7 @@
 
 Встановлено MongoDB Community Server 9.0.8 (служба Windows), MongoDB Shell (`mongosh` 2.14.3), MongoDB Database Tools (`mongodump` 100.20.1) та MongoDB Compass. Для роботи з командами `mongod` додано шлях `C:\Program Files\MongoDB\Server\9.0\bin` у змінну середовища `PATH`.
 
-![Версії встановлених програм](screenshots/lab06_01_versions.png)
+![Версії встановлених програм](docs/screenshots/lab06_01_versions.png)
 
 Підключення через `mongosh` (перевірка командою `ping`) та Compass:
 
