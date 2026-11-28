@@ -8,7 +8,7 @@
 - Рівень виконання: 3
 - Репозиторій: -
 
-Усі скрипти лежать у папці [`scripts/`](../scripts/). У звіті наведено ключові фрагменти та результати, повний код дивіться у відповідних файлах.
+Усі скрипти лежать у папці [`scripts/`](../scripts/). У звіті наведено ключові фрагменти та результати, повний код можна переглянути у відповідних файлах.
 
 | Файл | Зміст | Рівень |
 |---|---|---|
@@ -35,8 +35,8 @@
 
 Підключення через `mongosh` (перевірка командою `ping`) та Compass:
 
-![Підключення mongosh](screenshots/lab06_02_mongosh_connect.png)
-![Підключення Compass](screenshots/lab06_03_compass.png)
+![Підключення mongosh](docs/screenshots/lab06_02_mongosh_connect.png)
+![Підключення Compass](docs/screenshots/lab06_03_compass.png)
 
 ---
 
@@ -61,9 +61,9 @@
 }
 ```
 
-![Виконання скрипта наповнення](screenshots/lab06_04_seed.png)
-![Колекції бази library](screenshots/lab06_05_collections.png)
-![База library у Compass](screenshots/lab06_06_compass_library.png)
+![Виконання скрипта наповнення](docs/screenshots/lab06_04_seed.png)
+![Колекції бази library](docs/screenshots/lab06_05_collections.png)
+![База library у Compass](docs/screenshots/lab06_06_compass_library.png)
 
 ---
 
@@ -73,25 +73,25 @@
 
 **Create.** `insertOne` (автор і книга), `insertMany` (дві тимчасові книги).
 
-![Create](screenshots/lab06_07_crud_create.png)
+![Create]docs/(screenshots/lab06_07_crud_create.png)
 
 **Read.** Пошук за рівністю, порівнянням (`$gt`, `$lte`), у масиві (`genres: "поезія"`), логічні оператори `$or` та `$and`, регулярний вираз, проєкція, сортування з `limit`, `findOne` з вкладеним документом.
 
-![Read, частина 1](screenshots/lab06_08_crud_read_1.png)
-![Read, частина 2](screenshots/lab06_08_crud_read_2.png)
-![Read, частина 3](screenshots/lab06_08_crud_read_3.png)
-![Read, частина 4](screenshots/lab06_08_crud_read_4.png)
-![Read, частина 5](screenshots/lab06_08_crud_read_5.png)
+![Read, частина 1](docs/screenshots/lab06_08_crud_read_1.png)
+![Read, частина 2](docs/screenshots/lab06_08_crud_read_2.png)
+![Read, частина 3](docs/screenshots/lab06_08_crud_read_3.png)
+![Read, частина 4](docs/screenshots/lab06_08_crud_read_4.png)
+![Read, частина 5](docs/screenshots/lab06_08_crud_read_5.png)
 
 **Update.** `$set`, `$push` (додавання рейтингу в масив), `$inc`, `$unset`, `updateMany` для кількох документів, `replaceOne` (повна заміна документа).
 
-![Update, частина 1](screenshots/lab06_09_crud_update_1.png)
-![Update, частина 2](screenshots/lab06_09_crud_update_2.png)
-![Update, частина 3](screenshots/lab06_09_crud_update_3.png)
+![Update, частина 1](docs/screenshots/lab06_09_crud_update_1.png)
+![Update, частина 2](docs/screenshots/lab06_09_crud_update_2.png)
+![Update, частина 3](docs/screenshots/lab06_09_crud_update_3.png)
 
 **Delete.** `deleteOne`, `deleteMany` за умовою (видалено лише тимчасові документи з позначкою `temp: true`, основні дані не зачеплено).
 
-![Delete](screenshots/lab06_10_crud_delete.png)
+![Delete](docs/screenshots/lab06_10_crud_delete.png)
 
 Різниця між `updateOne` і `replaceOne`: перший змінює вказані поля, другий замінює весь документ (крім `_id`), тому поля, яких немає в новому документі, втрачаються.
 
@@ -115,15 +115,15 @@ db.books_perf.createIndex({ isbn: 1 }, { unique: true });                 // у�
 | Q2: автор + рік із сортуванням за роком | `author_1_publication_year_-1` | 372 мс, `COLLSCAN` | 78 мс, `IXSCAN` | 200 000 → 11 111 |
 | Q3: пошук за ISBN | `isbn_1` (унікальний) | 489 мс, `COLLSCAN` | 0 мс, `IXSCAN` | 200 000 → 1 |
 
-![Запити до створення індексів](screenshots/lab06_11_index_before.png)
-![Створення індексів](screenshots/lab06_12_index_create.png)
-![Запити після створення індексів](screenshots/lab06_13_index_after.png)
-![Порівняльна таблиця](screenshots/lab06_14_index_compare.png)
+![Запити до створення індексів](docs/screenshots/lab06_11_index_before.png)
+![Створення індексів](docs/screenshots/lab06_12_index_create.png)
+![Запити після створення індексів](docs/screenshots/lab06_13_index_after.png)
+![Порівняльна таблиця](docs/screenshots/lab06_14_index_compare.png)
 
 Ті самі індекси створено й на основній колекції `books`:
 
-![Індекси колекції books, частина 1](screenshots/lab06_15_books_indexes_1.png)
-![Індекси колекції books, частина 2](screenshots/lab06_15_books_indexes_2.png)
+![Індекси колекції books, частина 1](docs/screenshots/lab06_15_books_indexes_1.png)
+![Індекси колекції books, частина 2](docs/screenshots/lab06_15_books_indexes_2.png)
 
 **Висновки.** Без індексу MongoDB переглядає всю колекцію (`COLLSCAN`), з індексом використовує `IXSCAN`. У запитах Q1 і Q3 результат один документ, тому виграш максимальний. У Q2 запит повертає 11 111 документів (кожен десятий автор), тому виграш менший (≈ 79 %), але індекс віддає їх уже відсортованими за роком і окреме сортування не потрібне. Унікальний індекс на `isbn` ще й забороняє дублікати.
 
@@ -143,14 +143,14 @@ db.books.find({
 });
 ```
 
-![Складні запити 1](screenshots/lab06_16_queries_1.png)
-![Складні запити 2](screenshots/lab06_16_queries_2.png)
-![Складні запити 3](screenshots/lab06_16_queries_3.png)
-![Складні запити 4](screenshots/lab06_16_queries_4.png)
-![Складні запити 5](screenshots/lab06_16_queries_5.png)
-![Складні запити 6](screenshots/lab06_16_queries_6.png)
-![Складні запити 7](screenshots/lab06_16_queries_7.png)
-![Складні запити 8](screenshots/lab06_16_queries_8.png)
+![Складні запити 1](docs/screenshots/lab06_16_queries_1.png)
+![Складні запити 2](docs/screenshots/lab06_16_queries_2.png)
+![Складні запити 3](docs/screenshots/lab06_16_queries_3.png)
+![Складні запити 4](docs/screenshots/lab06_16_queries_4.png)
+![Складні запити 5](docs/screenshots/lab06_16_queries_5.png)
+![Складні запити 6](docs/screenshots/lab06_16_queries_6.png)
+![Складні запити 7](docs/screenshots/lab06_16_queries_7.png)
+![Складні запити 8](docs/screenshots/lab06_16_queries_8.png)
 
 `$elemMatch` вимагає, щоб один і той самий елемент масиву задовольняв усі умови одночасно, а `$all` вимагає наявності всіх перелічених значень.
 
@@ -168,13 +168,13 @@ db.books.aggregate([
 ]);
 ```
 
-![Агрегації 1](screenshots/lab06_17_aggregations_1.png)
-![Агрегації 2](screenshots/lab06_17_aggregations_2.png)
-![Агрегації 3](screenshots/lab06_17_aggregations_3.png)
-![Агрегації 4](screenshots/lab06_17_aggregations_4.png)
-![Агрегації 5](screenshots/lab06_17_aggregations_5.png)
-![Агрегації 6](screenshots/lab06_17_aggregations_6.png)
-![Агрегації 7](screenshots/lab06_17_aggregations_7.png)
+![Агрегації 1](docs/screenshots/lab06_17_aggregations_1.png)
+![Агрегації 2](docs/screenshots/lab06_17_aggregations_2.png)
+![Агрегації 3](docs/screenshots/lab06_17_aggregations_3.png)
+![Агрегації 4](docs/screenshots/lab06_17_aggregations_4.png)
+![Агрегації 5](docs/screenshots/lab06_17_aggregations_5.png)
+![Агрегації 6](docs/screenshots/lab06_17_aggregations_6.png)
+![Агрегації 7](docs/screenshots/lab06_17_aggregations_7.png)
 
 Pipeline виконується послідовно: кожен етап отримує результат попереднього. `$unwind` розгортає масив у окремі документи, `$group` відповідає `GROUP BY` в SQL.
 
@@ -196,7 +196,7 @@ db.books_perf.createIndex({ available: 1, publication_year: 1, pages: -1 });
 | до | `COLLSCAN` | так | 200 000 | 889 | 695 мс |
 | після | `IXSCAN` | ні | 889 | 889 | 4 мс |
 
-![Складений індекс](screenshots/lab06_18_compound_index_1.png)
+![Складений індекс](docs/screenshots/lab06_18_compound_index_1.png)
 
 Порядок полів у складеному індексі важливий: спочатку поля з умовою рівності (`available`, `publication_year`), потім поле сортування (`pages`). Тоді індекс сам віддає документи у потрібному порядку, і етап `SORT` не потрібен. Також створено складені індекси `genres + publication_year`, `available + publication_year` для `books` і `status + contacts.city` для `users`.
 
@@ -216,8 +216,8 @@ db.books.find({ $text: { $search: "повість кохання" } },
 
 Пошук слова «кохання» знаходить книги Intermezzo, Маруся, Тіні забутих предків. Параметр `weights` робить збіг у назві важливішим за збіг в описі, а `textScore` задає релевантність.
 
-![Текстовий пошук, частина 1](screenshots/lab06_19_text_search_1.png)
-![Текстовий пошук, частина 2](screenshots/lab06_19_text_search_2.png)
+![Текстовий пошук, частина 1](docs/screenshots/lab06_19_text_search_1.png)
+![Текстовий пошук, частина 2](docs/screenshots/lab06_19_text_search_2.png)
 
 У колекції може бути лише один текстовий індекс.
 
@@ -238,12 +238,12 @@ db.books.aggregate([
 
 У скрипті `07_lookup_view.js` чотири приклади: книги з даними авторів, автори з кількістю їхніх книг, користувачі з даними взятих книг (зв'язок масиву `borrowed_books` з полем `title`), `$lookup` з вкладеним pipeline і змінною `let`.
 
-![Lookup 1](screenshots/lab06_20_lookup_1.png)
-![Lookup 2, частина 1](screenshots/lab06_20_lookup_2_1.png)
-![Lookup 2, частина 2](screenshots/lab06_20_lookup_2_2.png)
-![Lookup 3](screenshots/lab06_20_lookup_3.png)
-![Lookup 4, частина 1](screenshots/lab06_20_lookup_4_1.png)
-![Lookup 4, частина 2](screenshots/lab06_20_lookup_4_2.png)
+![Lookup 1](docs/screenshots/lab06_20_lookup_1.png)
+![Lookup 2, частина 1](docs/screenshots/lab06_20_lookup_2_1.png)
+![Lookup 2, частина 2](docs/screenshots/lab06_20_lookup_2_2.png)
+![Lookup 3](docs/screenshots/lab06_20_lookup_3.png)
+![Lookup 4, частина 1](docs/screenshots/lab06_20_lookup_4_1.png)
+![Lookup 4, частина 2](docs/screenshots/lab06_20_lookup_4_2.png)
 
 ---
 
@@ -260,7 +260,7 @@ db.createView("books_with_authors", "books", [ /* $lookup + $unwind + $project *
 db.createView("author_stats", "books", [ /* $group за автором: кількість, середні сторінки, перший і останній рік */ ]);
 ```
 
-![Створені представлення](screenshots/lab06_21_views_list.png)
+![Створені представлення](docs/screenshots/lab06_21_views_list.png)
 
 ---
 
@@ -283,8 +283,8 @@ db.createView("author_stats", "books", [ /* $group за автором: кіль
 | 9 | некоректний email користувача | відхилено, код 121 |
 | 10 | невідомий статус користувача | відхилено, код 121 |
 
-![Валідація, тести](screenshots/lab06_22_validation_1.png)
-![Схема валідації в Compass](screenshots/lab06_22_validation_compass.png)
+![Валідація, тести](docs/screenshots/lab06_22_validation_1.png)
+![Схема валідації в Compass](docs/screenshots/lab06_22_validation_compass.png)
 
 Код 121 означає `DocumentValidationFailure`.
 
@@ -303,8 +303,8 @@ db.libraries.createIndex({ location: "2dsphere" });
 
 Виконано чотири геозапити: відстані від Одеси до бібліотек (`$geoNear`), бібліотеки в радіусі 450 км від Києва (`$near`), місця народження авторів у радіусі 150 км від Львова (`$geoWithin`), п'ять місць народження, найближчих до Києва.
 
-![Геозапити, частина 1](screenshots/lab06_23_geo_1.png)
-![Геозапити, частина 2](screenshots/lab06_23_geo_2.png)
+![Геозапити, частина 1](docs/screenshots/lab06_23_geo_1.png)
+![Геозапити, частина 2](docs/screenshots/lab06_23_geo_2.png)
 
 ### 11.2. TTL-індекс
 
@@ -314,8 +314,8 @@ db.sessions.createIndex({ created_at: 1 }, { expireAfterSeconds: 60 });
 
 У колекцію вставлено 4 записи: два старших за 2 години та два свіжих. Після очікування (фоновий процес TTL запускається раз на хвилину) лишилося 2 свіжі записи, старі видалено автоматично.
 
-![TTL, до очікування](screenshots/lab06_24_ttl_1.png)
-![TTL, після очікування](screenshots/lab06_24_ttl_2.png)
+![TTL, до очікування](docs/screenshots/lab06_24_ttl_1.png)
+![TTL, після очікування](docs/screenshots/lab06_24_ttl_2.png)
 
 ---
 
@@ -336,8 +336,8 @@ function updateVersioned(filter, changes, user) {
 
 Реалізовано: запис історії (хто, що і коли змінив), перегляд стану будь-якої версії, відкат до вказаної версії (сам відкат теж записується в історію), оптимістичне блокування (зміна за застарілою версією не виконується, `matchedCount = 0`) і захист від некоректних змін (зміну відхиляє схема, запис історії в такому випадку видаляється).
 
-![Версіонування, частина 1](screenshots/lab06_25_versioning_1.png)
-![Версіонування, частина 2](screenshots/lab06_25_versioning_2.png)
+![Версіонування, частина 1](docs/screenshots/lab06_25_versioning_1.png)
+![Версіонування, частина 2](docs/screenshots/lab06_25_versioning_2.png)
 
 ---
 
@@ -356,8 +356,8 @@ function searchUA(query, mode) {
 
 Запит «Карпати» через вбудований `$text` нічого не знаходить, а власний пошук знаходить книгу «Тіні забутих предків». Також знайдено форми слів «коханню» (кохання), «селянина» (селян), «поезії» (поезія).
 
-![Пошук українською, частина 1](screenshots/lab06_26_ukrainian_1.png)
-![Пошук українською, частина 2](screenshots/lab06_26_ukrainian_2.png)
+![Пошук українською, частина 1](docs/screenshots/lab06_26_ukrainian_1.png)
+![Пошук українською, частина 2](docs/screenshots/lab06_26_ukrainian_2.png)
 
 **Обмеження.** Стемінг за перетином перших літер спрощений і підходить лише для навчальних прикладів. Для реальної системи потрібен морфологічний словник. У MongoDB Atlas є аналізатор `lucene.ukrainian` з повноцінною морфологією, але він працює лише в хмарі, тому в локальній установці не використаний.
 
@@ -379,15 +379,15 @@ rs.initiate({ _id: 'rs0', members: [
 
 Стан набору: один вузол `PRIMARY` (приймає запис) і два `SECONDARY` (копіюють дані):
 
-![Стан набору реплік](screenshots/lab06_27_replication_status.png)
+![Стан набору реплік](docs/screenshots/lab06_27_replication_status.png)
 
 Дані записано на `PRIMARY` і прочитано з вторинного вузла (`readPreference=secondary`), що підтверджує реплікацію:
 
-![Запис і читання](screenshots/lab06_28_replication_write_read.png)
+![Запис і читання](docs/screenshots/lab06_28_replication_write_read.png)
 
 Відмовостійкість: після вимкнення головного вузла один із двох вузлів, що лишилися, автоматично став новим `PRIMARY`, дані збереглися, запис продовжив працювати:
 
-![Відмовостійкість](screenshots/lab06_29_replication_failover.png)
+![Відмовостійкість](docs/screenshots/lab06_29_replication_failover.png)
 
 Для вибору нового головного вузла потрібна більшість голосів (2 із 3), тому набір реплік складається з непарної кількості вузлів. Реплікація копіює дані для надійності, а шардинг розподіляє дані між серверами для масштабування (у роботі не реалізовано).
 
@@ -403,8 +403,8 @@ mongodump --db $Db --out $target --quiet
 
 Запуск: `powershell -ExecutionPolicy Bypass -File scripts\backup.ps1`. Для щоденного автоматичного запуску можна створити завдання Планувальника Windows (`schtasks /Create /SC DAILY /ST 03:00 ...`).
 
-![Запуск скрипта копіювання](screenshots/lab06_30_backup_run.png)
-![Папка з копіями](screenshots/lab06_31_backup_folder.png)
+![Запуск скрипта копіювання](docs/screenshots/lab06_30_backup_run.png)
+![Папка з копіями](docs/screenshots/lab06_31_backup_folder.png)
 
 Відновлення виконано в окрему базу `library_restored`, щоб не змінювати робочу:
 
@@ -414,8 +414,8 @@ mongorestore --nsFrom "library.*" --nsTo "library_restored.*" backup\library_<д
 
 Після відновлення кількість документів збігається з оригіналом (`books: 10`, `authors: 10`, `users: 10`).
 
-![Відновлення, частина 1](screenshots/lab06_32_restore_1.png)
-![Відновлення, частина 2](screenshots/lab06_32_restore_2.png)
+![Відновлення, частина 1](docs/screenshots/lab06_32_restore_1.png)
+![Відновлення, частина 2](docs/screenshots/lab06_32_restore_2.png)
 
 ---
 
