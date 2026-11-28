@@ -1,0 +1,5 @@
+backup/
+*.dump
+*.bson
+*.gz
+node_modules/
